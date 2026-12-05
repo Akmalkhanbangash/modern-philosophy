@@ -18,8 +18,9 @@ export const topicDetails = {
   },
 };
 
-export function getTopicCategory(slug: string) {
-  return Object.entries(topicDetails).find(
-    ([, details]) => details.slug === slug
-  )?.[0];
+export function getTopicCategory(
+  slug: string
+): keyof typeof topicDetails | undefined {
+  return (Object.keys(topicDetails) as Array<keyof typeof topicDetails>)
+    .find((category) => topicDetails[category].slug === slug);
 }
